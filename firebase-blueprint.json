@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-sensitive clinician or staff display metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "doctor", "staff"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for authenticated user email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Verified clinic administrator lookup marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Registered optical clinic patient record (PII protected per owner/admin).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 32 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "dob": { "type": "string", "maxLength": 32 },
+        "mobile": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 300 },
+        "regDate": { "type": "string", "maxLength": 32 },
+        "registeredBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "treatmentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "age", "gender", "mobile", "regDate", "registeredBy", "createdAt", "updatedAt"]
+    },
+    "TreatmentRecord": {
+      "title": "TreatmentRecord",
+      "description": "Eye examination, refraction power (OD/OS), prescription, and confidential clinical notes.",
+      "type": "object",
+      "properties": {
+        "visitId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "patientDocId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 500 },
+        "od": { "type": "object" },
+        "os": { "type": "object" },
+        "pd": { "type": "string", "maxLength": 32 },
+        "prescription": { "type": "string", "maxLength": 500 },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "nextVisitDate": { "type": "string", "maxLength": 32 },
+        "internalIcd": { "type": "string", "maxLength": 120 },
+        "internalMargin": { "type": "string", "maxLength": 120 },
+        "internalNotes": { "type": "string", "maxLength": 600 },
+        "rxNumber": { "type": "string", "maxLength": 64 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visitId", "patientDocId", "ownerId", "date", "doctorName", "details", "od", "os", "prescription", "createdAt"]
+    },
+    "DoctorProfile": {
+      "title": "DoctorProfile",
+      "description": "Clinic optometrist or ophthalmologist roster entry and OPD shift timings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "qualification": { "type": "string", "maxLength": 160 },
+        "regNumber": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 200 },
+        "cubicle": { "type": "string", "maxLength": 64 },
+        "days": { "type": "string", "maxLength": 64 },
+        "morningShift": { "type": "string", "maxLength": 64 },
+        "eveningShift": { "type": "string", "maxLength": 64 },
+        "slotCapacityPerHour": { "type": "integer" },
+        "availabilityBadge": { "type": "string", "maxLength": 64 },
+        "scheduleSummary": { "type": "string", "maxLength": 120 },
+        "colorTheme": { "type": "string", "enum": ["sky", "teal", "indigo"] },
+        "isAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "fullName", "qualification", "regNumber", "email", "cubicle", "days", "morningShift", "eveningShift", "slotCapacityPerHour", "availabilityBadge", "scheduleSummary", "colorTheme", "createdAt", "updatedAt"]
+    },
+    "OpdSlotBooking": {
+      "title": "OpdSlotBooking",
+      "description": "Scheduled OPD eye testing slot booking linked to a patient record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "patientId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 32 },
+        "patientDocId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cubicle": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 32 },
+        "timeSlot": { "type": "string", "maxLength": 32 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Scheduled", "In Cubicle", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "patientId", "patientDocId", "patientName", "doctorName", "cubicle", "date", "timeSlot", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Active prescribing doctor assignment and automated report schedule config.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "activeDoctorFullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "emailSchedule": { "type": "object" },
+        "seededDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "activeDoctorFullName", "emailSchedule", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable clinical audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "actor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "timestamp", "actor", "action", "details", "createdAt"]
+    },
+    "DeveloperInquiry": {
+      "title": "DeveloperInquiry",
+      "description": "Project inquiry submitted from Developer Portfolio Hub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "maxLength": 64 },
+        "budget": { "type": "string", "maxLength": 64 },
+        "timeline": { "type": "string", "maxLength": 64 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "email", "type", "budget", "timeline", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public clinician user metadata without sensitive PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection holding verified user email."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Explicit clinic administrator RBAC marker collection."
+    },
+    "/patients/{patientDocId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patient demographic records restricted strictly to workspace owner or clinic admin."
+    },
+    "/patients/{patientDocId}/treatments/{treatmentId}": {
+      "schema": { "$ref": "#/entities/TreatmentRecord" },
+      "description": "Immutable refraction and eye examination visits under parent patient."
+    },
+    "/doctors/{doctorDocId}": {
+      "schema": { "$ref": "#/entities/DoctorProfile" },
+      "description": "Clinic optometrist roster and OPD visiting hours."
+    },
+    "/slots/{slotDocId}": {
+      "schema": { "$ref": "#/entities/OpdSlotBooking" },
+      "description": "OPD eye testing appointment slots referencing parent patient."
+    },
+    "/clinicSettings/{uid}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Per-workspace active prescribing doctor and automated email report schedule."
+    },
+    "/auditLogs/{logDocId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Append-only security and clinical mutation audit trail."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/DeveloperInquiry" },
+      "description": "Submitted inquiries from the Developer Portfolio modal."
+    }
+  }
+}

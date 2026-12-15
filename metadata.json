@@ -1,0 +1,6 @@
+{
+  "name": "Divya Drusti Opticals",
+  "description": "Clinic Management System for patient registration, optical refraction records, OPD slot scheduling, prescription printing, and 15-column Excel reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
